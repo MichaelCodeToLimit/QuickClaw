@@ -1,5 +1,6 @@
 **QuickClaw**
 - [Home](Home.md)
+- [About](About.md)
 - [Installation](Installation.md)
 - [Simple Setup](Simple-Setup.md)
 - [Advanced Setup](Advanced-Setup.md)

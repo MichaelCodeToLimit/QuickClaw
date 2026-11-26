@@ -6,10 +6,11 @@ QuickClaw is a wizard that sets up an [OpenClaw](https://docs.openclaw.ai) agent
 
 ## Start here
 
-1. [Installation](Installation.md): what you need and how to get it
-2. [Simple Setup, Step by Step](Simple-Setup.md): the 4-screen path (recommended)
-3. [Advanced Setup, Step by Step](Advanced-Setup.md): every option explained
-4. [Customise Tool](Customise-Tool.md): change an agent later
+1. [About QuickClaw](About.md): what it is, what it does, status and limits
+2. [Installation](Installation.md): what you need and how to get it
+3. [Simple Setup, Step by Step](Simple-Setup.md): the 4-screen path (recommended)
+4. [Advanced Setup, Step by Step](Advanced-Setup.md): every option explained
+5. [Customise Tool](Customise-Tool.md): change an agent later
 
 ## Understand it
 

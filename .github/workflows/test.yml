@@ -3,6 +3,7 @@ on: [push, pull_request]
 jobs:
   node:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         node: [18, 22]
@@ -12,8 +13,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: node --test
+      - name: Run tests
+        shell: bash
         working-directory: node
+        run: |
+          set +e
+          node --test > ../node-test-output.txt 2>&1
+          code=$?
+          node ../scripts/ci-annotate.mjs ../node-test-output.txt
+          tail -n 40 ../node-test-output.txt
+          exit $code
   powershell:
     runs-on: windows-latest
     steps:
