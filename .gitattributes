@@ -1,0 +1,13 @@
+* text=auto
+*.sh text eol=lf
+*.command text eol=lf
+*.bats text eol=lf
+tests/stubs/* text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.txt text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.cmd text eol=crlf
+fakes/openclaw text eol=lf
+fakes/claude text eol=lf

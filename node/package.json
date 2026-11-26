@@ -1,0 +1,10 @@
+{
+  "name": "quickclaw",
+  "version": "0.1.0",
+  "description": "Wizard that sets up an OpenClaw agent on a Claude subscription",
+  "type": "module",
+  "bin": { "quickclaw": "bin/quickclaw.mjs" },
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+name: release
+# Push a tag such as v0.1.0 and this builds the zips and creates the GitHub release with them attached.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the zips
+        run: node scripts/build-packages.mjs
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          notes="RELEASE_NOTES-${GITHUB_REF_NAME}.md"
+          if [ -f "$notes" ]; then
+            gh release create "$GITHUB_REF_NAME" site/downloads/*.zip --title "QuickClaw $GITHUB_REF_NAME" --notes-file "$notes"
+          else
+            gh release create "$GITHUB_REF_NAME" site/downloads/*.zip --title "QuickClaw $GITHUB_REF_NAME" --generate-notes
+          fi

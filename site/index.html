@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickClaw: set up an OpenClaw agent on your Claude subscription</title>
+<meta name="description" content="A setup wizard that creates an OpenClaw agent on your Claude subscription and only saves a model after a real test message succeeds.">
+<meta name="theme-color" content="#0c100d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main"><div class="container">
+  <a class="mark" href="#top">quickclaw</a>
+  <ul class="nav__links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#modes">Modes</a></li>
+    <li><a href="#safe">Safety</a></li>
+    <li><a href="#status">Status</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn" href="#install">Download</a>
+</div></nav>
+
+<main id="main">
+<header class="hero" id="top"><div class="container"><div class="cols">
+  <div class="hero__text">
+    <h1>An OpenClaw agent on your Claude subscription.</h1>
+    <p class="lead">A model is only saved after it answers a real test message.</p>
+    <div class="hero__actions">
+      <a class="btn" href="downloads/quickclaw-powershell.zip" download>Download for Windows</a>
+      <a class="btn btn--quiet" href="downloads/quickclaw-mac.zip" download>Download for Mac</a>
+      <a href="#install">Linux and other options</a>
+    </div>
+    <p class="small">Works with your Claude subscription, no API key.</p>
+  </div>
+  <figure class="hero__session well session">
+<pre id="demo"><span class="l" style="--t:.2s"><span class="q">&gt;</span> <b>How do you want to set up?</b></span><span class="l" style="--t:.5s">| <b>(x) Simple (recommended)</b></span><span class="l dim" style="--t:.6s">| ( ) Advanced</span><span class="l" style="--t:1.2s">Using your Claude subscription. Agent use counts toward your plan’s usage limits.</span><span class="l" style="--t:1.6s"><span class="q">&gt;</span> <b>Name your agent</b> <span class="dim">[claw]</span>: work</span><span class="l" style="--t:2.1s"><span class="q">&gt;</span> <b>Where will you talk to your agent?</b> <span class="dim">Terminal only</span></span><span class="l" style="--t:2.6s">Testing Claude models. This can take a minute…</span><span class="l del" style="--t:3.4s">  FAIL  claude-cli/claude-fable-5-2 - requires usage credits</span><span class="l add" style="--t:4s">  OK    claude-cli/claude-opus-5-5</span><span class="l" style="--t:4.5s">Ready to create your agent:</span><span class="l" style="--t:4.6s">  Name: work</span><span class="l" style="--t:4.7s">  Model (tested OK): claude-cli/claude-opus-5-5</span><span class="l" style="--t:4.8s">  Chat: terminal</span><span class="l" style="--t:5.3s"><span class="q">&gt;</span> <b>Create it?</b> <span class="dim">[Y/n]</span> <span class="caret"></span></span></pre>
+    <figcaption>Example run on a Claude Pro plan. Which models pass depends on your plan.</figcaption>
+  </figure>
+</div></div></header>
+
+<div class="note"><div class="container"><p><b>AI disclaimer.</b> QuickClaw was made with AI (Claude). It may contain mistakes and comes with no warranty. Read the code, back up your OpenClaw settings, and use it at your own risk.</p></div></div>
+
+<section class="sec sec--m" id="how"><div class="container"><div class="cols">
+  <div class="head">
+    <h2>Never pick a model that doesn’t work.</h2>
+    <p class="lead">The most annoying part of setting up an agent is choosing a model, finishing, and finding out it fails. QuickClaw tests first.</p>
+  </div>
+  <ol class="body rows">
+    <li><div><h3>It checks your setup</h3><p>OpenClaw and Claude Code installed, and Claude Code logged in with your subscription. Logged out? It can run the login for you.</p></div></li>
+    <li><div><h3>You answer a few questions</h3><p>A name for the agent, and where you will talk to it: the terminal or a chat app.</p></div></li>
+    <li><div><h3>It tests the models</h3><p>Each model gets a real test message, starting while you answer. Failures show the reason and can’t be picked.</p></div></li>
+    <li><div><h3>It creates the agent</h3><p>After you confirm, your OpenClaw settings are backed up and the agent is added with a model that answered.</p></div></li>
+  </ol>
+</div></div></section>
+
+<section class="sec sec--l band" id="modes"><div class="container"><div class="cols">
+  <div class="head head--wide">
+    <h2>Simple when you’re in a hurry. Advanced when you’re not.</h2>
+    <p class="lead">Both give you the same tested, backed-up result.</p>
+  </div>
+  <div class="full" data-switch>
+    <div class="tabs" role="tablist" aria-label="Setup styles">
+      <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Simple</button>
+      <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Advanced</button>
+      <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Customise later</button>
+    </div>
+    <div class="pane" role="tabpanel" id="p1" aria-labelledby="t1"><div><h3>Simple</h3><span class="tag">Recommended</span></div><p>About four screens. Checks Claude Code, asks for a name and where you’ll talk to the agent, tests models best first, and picks the first that works.</p></div>
+    <div class="pane" role="tabpanel" id="p2" aria-labelledby="t2"><div><h3>Advanced</h3></div><p>Every option, each with a tip: tests every model, then you choose the main model, fallbacks, chat apps, workspace folder, personality and autostart.</p></div>
+    <div class="pane" role="tabpanel" id="p3" aria-labelledby="t3"><div><h3>Customise later</h3></div><p>A separate tool re-tests models (they can stop working after a plan change), switches the main model, edits the personality, adds a chat app or turns on autostart.</p></div>
+  </div>
+</div></div></section>
+
+<section class="sec sec--m" id="safe"><div class="container"><div class="cols">
+  <div class="head head--wide">
+    <h2>It can’t leave your setup half-broken.</h2>
+    <p class="lead">A wizard that edits your config should be careful. This one is.</p>
+  </div>
+  <div class="full bento" style="padding:0">
+    <article class="tile tile--a"><h3>Tested, not guessed</h3><p>A model is saved only after it answered a real message through the exact route the agent will use.</p></article>
+    <article class="tile tile--b"><h3>Never overwrites</h3><p>An agent name that already exists is refused. Nothing existing is replaced or deleted.</p></article>
+    <article class="tile tile--c"><h3>Backed up first</h3><p>Your OpenClaw config is copied before changes and restored if a step fails or you press Ctrl+C. A real create-and-delete test left the config byte-for-byte identical.</p></article>
+    <article class="tile tile--d"><h3>Your login stays yours</h3><p>It uses OpenClaw’s official Claude CLI route, so your own logged-in Claude Code does the work. QuickClaw never reads, copies or stores the login, and never handles chat-app tokens.</p></article>
+  </div>
+</div></div></section>
+
+<section class="sec sec--s band" id="status"><div class="container"><div class="cols">
+  <div class="head head--wide">
+    <h2>What’s verified, and what isn’t.</h2>
+    <p class="lead">Checked on Windows 11 with OpenClaw 2026.10.7 and 2026.11.10, Claude Code 2.1.282 and a Claude Pro login.</p>
+  </div>
+  <div class="full tablewrap"><table>
+    <thead><tr><th scope="col">Part</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+    <tr><td>Login detection, model testing, failure reasons</td><td><span class="badge ok">Verified on the real tools</span></td></tr>
+    <tr><td>Creating and deleting an agent, config restored byte-for-byte</td><td><span class="badge ok">Verified on the real tools</span></td></tr>
+    <tr><td>Starting the Gateway and chatting with the new agent</td><td><span class="badge ok">Verified on the real tools</span></td></tr>
+    <tr><td>Change model</td><td><span class="badge ok">Verified on the real tools</span></td></tr>
+    <tr><td>Autostart, chat apps, personality file</td><td><span class="badge no">Fake programs only</span></td></tr>
+    <tr><td>macOS and Linux</td><td><span class="badge no">Not verified</span></td></tr>
+    </tbody>
+  </table></div>
+</div></div></section>
+
+<section class="sec sec--m" id="faq"><div class="container"><div class="cols">
+  <div class="head">
+    <h2>Quick answers.</h2>
+  </div>
+  <div class="body faq">
+    <details><summary>Does it need an API key?</summary><p>No. It uses your Claude subscription through your logged-in Claude Code.</p></details>
+    <details><summary>Why does it test models?</summary><p>So you never end up with a model that does not work. Plans and availability change, so there is also a re-test tool.</p></details>
+    <details><summary>Why is Fable failing for me?</summary><p>On a Pro plan it needs extra usage credits. Opus, Sonnet and Haiku can still work.</p></details>
+    <details><summary>Does it start the Gateway?</summary><p>Only if you say yes. After creating the agent it asks “Start the Gateway now?” (starting it also brings your other OpenClaw agents and chat apps online), then offers to open a chat window where you can start talking.</p></details>
+    <details><summary>Can it break my existing OpenClaw setup?</summary><p>It backs up your config first and restores it if anything fails or you press Ctrl+C. It never overwrites an existing agent.</p></details>
+    <details><summary>How do I delete an agent?</summary><p><code>openclaw agents delete NAME --force</code>.</p></details>
+  </div>
+</div></div></section>
+
+<section class="sec sec--l band" id="install"><div class="container">
+  <h2>Download, unzip, double-click.</h2>
+  <p class="lead" style="margin-top:var(--space-lg);color:var(--color-ink-2)">Two editions that do exactly the same thing. Pick the one that suits you.</p>
+  <div class="dl">
+    <div class="well well--pad">
+      <h3>1. Download</h3>
+      <p class="small first-p">Separate packages. You only need one. Unzip it and keep the folder together.</p>
+      <div class="dls">
+        <a class="first" href="downloads/quickclaw-powershell.zip" download>Windows <span>PowerShell edition</span></a>
+        <a href="downloads/quickclaw-mac.zip" download>Mac <span>Node.js edition</span></a>
+        <a href="downloads/quickclaw-node.zip" download>Node.js <span>Windows, Mac, Linux</span></a>
+      </div>
+      <p class="small">Want the source, wiki and tests too? <a href="downloads/quickclaw.zip" download>Download everything</a>.</p>
+      <ol class="n">
+        <li>Install <a href="https://docs.openclaw.ai">OpenClaw</a>.</li>
+        <li>Install <a href="https://claude.com/claude-code">Claude Code</a>.</li>
+        <li>Log in with your subscription:
+          <div class="cmd"><code>claude auth login</code><button type="button" data-copy="claude auth login">Copy</button></div></li>
+      </ol>
+    </div>
+    <div class="well well--pad">
+      <h3>2. Run it</h3>
+      <p class="small first-p">PowerShell needs nothing extra. Node.js needs version 18 or newer.</p>
+      <p class="sub">PowerShell (Windows)</p>
+      <p class="small">Unzip, then double-click <code>claw-setup.bat</code></p>
+      <p class="sub">Mac (and Node.js on Windows or Linux)</p>
+      <p class="small">Mac: if it says the file “cannot be opened”, right-click <code>claw-setup.command</code>, choose Open, then Open again. Not tested on a Mac yet.</p>
+      <p class="small">Unzip, then double-click <code>claw-setup.bat</code> (Windows) or <code>claw-setup.command</code> (Mac), or from the folder:</p>
+      <div class="cmd"><code>node bin/quickclaw.mjs setup</code><button type="button" data-copy="node bin/quickclaw.mjs setup">Copy</button></div>
+      <p class="small">Change an agent later with <code>claw-customize</code>. After setup, start the Gateway with <code>openclaw gateway run</code>, then:</p>
+      <div class="cmd"><code>openclaw agent --agent NAME --message "Hello"</code><button type="button" data-copy='openclaw agent --agent NAME --message "Hello"'>Copy</button></div>
+    </div>
+  </div>
+  <p class="legalnote"><b>About your subscription.</b> Agent use counts toward your Claude plan’s usage limits, so a busy agent can use them up faster than normal chatting. Anthropic’s rules for third-party tools changed several times in 2026, so read the current terms before leaving an agent running unattended. If Claude Code is logged in with an API key, QuickClaw warns you, because that bills per use.</p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="container">
+  <div class="mast">
+    <pre id="banner" role="img" aria-label="QUICKCLAW"><span class="r0"> ###   #   #  #####   ####  #   #   ####  #       ###   #   #</span>
+<span class="r1">#   #  #   #    #    #      #  #   #      #      #   #  #   #</span>
+<span class="r2"># # #  #   #    #    #      ###    #      #      #####  # # #</span>
+<span class="r3">#  #   #   #    #    #      #  #   #      #      #   #  ## ##</span>
+<span class="r4"> ## #   ###   #####   ####  #   #   ####  #####  #   #  #   #</span></pre>
+    <span class="word" aria-hidden="true">quickclaw</span>
+  </div>
+  <div class="foot__lines">
+    <p>MIT licence</p>
+    <p>Made with AI (Claude), no warranty.</p>
+    <p>Not affiliated with Anthropic or OpenClaw.</p>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied';b.classList.add('done')},function(){b.textContent='Select and copy'});
+    setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1400)})});
+  var sw=document.querySelector('[data-switch]');
+  if(sw){
+    var tabs=[].slice.call(sw.querySelectorAll('[role=tab]')),panes=[].slice.call(sw.querySelectorAll('[role=tabpanel]'));
+    function pick(i,focus){tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;panes[j].hidden=j!==i});if(focus)tabs[i].focus()}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(i)});t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:-1;
+      if(n>-1){e.preventDefault();pick(n,true)}})});
+    pick(0);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.tools/
+.superpowers/
+*.log
+Microsoft/
+node_modules/
+
+# OpenClaw backup archives
+*openclaw-backup.tar.gz
